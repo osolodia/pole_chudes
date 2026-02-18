@@ -1,6 +1,12 @@
 class PoleChudes:
     def __init__(self, word):
-        self.word = word.upper()  
+        self.word = word.upper()
+        self.guessed_letters = set()
 
     def guess_letter(self, letter):
-        return letter.upper() in self.word
+        letter = letter.upper()
+        self.guessed_letters.add(letter)
+        return letter in self.word
+
+    def get_masked_word(self):
+        return ''.join([c if c in self.guessed_letters else '_' for c in self.word])
