@@ -21,3 +21,16 @@ def test_attempts_limit():
     game.guess_letter("B")
 
     assert game.attempts_left == 0
+
+def test_game_won():
+    game = PoleChudes("PYTHON")
+    for letter in "PYTHON":
+        game.guess_letter(letter)
+    assert game.is_won() is True
+
+def test_game_lost():
+    game = PoleChudes("PYTHON")
+    game.attempts_left = 2
+    game.guess_letter("A")
+    game.guess_letter("B")
+    assert game.is_lost() is True
