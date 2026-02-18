@@ -13,3 +13,11 @@ def test_get_masked_word():
  
     assert game.get_masked_word() == "P___O_"
 
+def test_attempts_limit():
+    game = PoleChudes("PYTHON")
+    game.attempts_left = 2 
+
+    game.guess_letter("A")
+    game.guess_letter("B")
+
+    assert game.attempts_left == 0
