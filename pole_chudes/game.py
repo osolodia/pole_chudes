@@ -13,3 +13,9 @@ class PoleChudes:
 
     def get_masked_word(self):
         return ''.join([c if c in self.guessed_letters else '_' for c in self.word])
+
+    def is_won(self):
+        return all(c in self.guessed_letters for c in self.word)
+
+    def is_lost(self):
+        return self.attempts_left <= 0
